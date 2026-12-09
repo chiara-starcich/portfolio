@@ -4165,7 +4165,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (max-width:900px){.page[data-route="unfreeze"] .opener__media.uf-hero video{display:none !important}
 .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{display:block !important;position:absolute;top:3%;left:50%;transform:translateX(-50%);height:94% !important;width:auto !important;max-width:none !important;filter:none !important}
 .opener__media--device img{filter:none !important}}
-@media print{.uf-hero .uf-anim{display:none !important}}</style></head>
+@media print{.uf-hero .uf-anim{display:none !important}}</style><style id="safarifix">html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero video{display:none !important}
+html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{display:block !important;position:absolute;top:3%;left:50%;transform:translateX(-50%);height:94% !important;width:auto !important;max-width:none !important;filter:none !important}
+@media print{html.is-safari .uf-hero .uf-anim{display:none !important}}</style>
+<script>(function(){var ua=navigator.userAgent;if(/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(ua))document.documentElement.classList.add('is-safari');})();</script></head>
 <body class="c-yellow">
 <aside class="side-profile" id="sideProfile" aria-label="Profile">
   <div class="sp__pic"><img decoding="async" loading="lazy" src="../images/selfie_pink_s.webp" alt="Chiara Starcich"></div>
@@ -4319,7 +4322,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 </p>
 </div>
 <figure class="opener__media opener__media--cut">
-<img alt="The new HealthBlocks Home screen on a tilted phone" decoding="async" loading="lazy" src="../images/hb_cover_cut.webp"/>
+<img alt="The new HealthBlocks Home screen on a tilted phone" decoding="async" loading="eager" src="../images/hb_cover_cut.webp"/>
 </figure>
 </section>
 <!-- FACTS -->
@@ -4458,7 +4461,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 </p>
 </div>
 <figure class="opener__media opener__media--cut opener__media--flush">
-<img alt="A hand holding a phone with the Unifood home screen: student discount, perks and today's lunch" decoding="async" loading="lazy" src="../images/uni_cover_cut4.webp"/>
+<img alt="A hand holding a phone with the Unifood home screen: student discount, perks and today's lunch" decoding="async" loading="eager" src="../images/uni_cover_cut4.webp"/>
 </figure>
 </section>
 <!-- FACTS -->
@@ -4592,7 +4595,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 </p>
 </div>
 <figure class="opener__media opener__media--photo" data-kind-noted="1">
-<img alt="DOC hanging on the bed rail next to a patient in a hospital room" decoding="async" loading="lazy" src="../images/doc_cover_bedside_nov9.webp"/>
+<img alt="DOC hanging on the bed rail next to a patient in a hospital room" decoding="async" loading="eager" src="../images/doc_cover_bedside_nov9.webp"/>
 </figure>
 <p class="kind-note">Render</p>
 </section>
@@ -4743,7 +4746,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 <span>Solo graduation project | Philips × UMC Utrecht × TU Delft | Feb to Aug 2026</span>
 </p>
 </div>
-<figure class="opener__media opener__media--cut opener__media--device"><img alt="The Reliance Toolbox homepage on a MacBook" decoding="async" loading="lazy" src="../images/tb_laptop_comp2.webp"/></figure>
+<figure class="opener__media opener__media--cut opener__media--device"><img alt="The Reliance Toolbox homepage on a MacBook" decoding="async" loading="eager" src="../images/tb_laptop_comp2.webp"/></figure>
 </section>
 <!-- FACTS -->
 <section class="facts band">

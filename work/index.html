@@ -4100,7 +4100,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (max-width:900px){.page[data-route="unfreeze"] .opener__media.uf-hero video{display:none !important}
 .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{display:block !important;position:absolute;top:3%;left:50%;transform:translateX(-50%);height:94% !important;width:auto !important;max-width:none !important;filter:none !important}
 .opener__media--device img{filter:none !important}}
-@media print{.uf-hero .uf-anim{display:none !important}}</style></head>
+@media print{.uf-hero .uf-anim{display:none !important}}</style><style id="safarifix">html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero video{display:none !important}
+html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{display:block !important;position:absolute;top:3%;left:50%;transform:translateX(-50%);height:94% !important;width:auto !important;max-width:none !important;filter:none !important}
+@media print{html.is-safari .uf-hero .uf-anim{display:none !important}}</style>
+<script>(function(){var ua=navigator.userAgent;if(/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(ua))document.documentElement.classList.add('is-safari');})();</script></head>
 <body class="c-yellow">
 <aside class="side-profile" id="sideProfile" aria-label="Profile">
   <div class="sp__pic"><img decoding="async" loading="lazy" src="../images/selfie_pink_s.webp" alt="Chiara Starcich"></div>
@@ -4291,7 +4294,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
       </div>
       <figure class="opener__media opener__media--cut uf-hero" data-kind-noted="1">
       <video preload="none" data-cursor="Watch it move" poster="../images/uf_hero3_poster.webp" muted loop playsinline aria-label="Animation: the open hand closes, presses the yellow button and the glove vibrates"><source src="../images/uf_hero3.webm" type="video/webm; codecs=vp9"><source src="../images/uf_hero3.mp4" type="video/mp4"></video><script>(function(){var ua=navigator.userAgent;if(/Safari/.test(ua)&&!/Chrome|Chromium|Edg|Firefox/.test(ua)){var v=document.currentScript.previousElementSibling;var w=v.querySelector('source[type^="video/webm"]');if(w){w.remove();v.load();}}})();</script><img class="uf-anim" src="../images/uf_hero3_anim.webp" alt="The Unfreeze glove: the hand closes, presses the yellow button and the glove vibrates" decoding="async">
-      <img decoding="async" loading="lazy" class="print-poster" src="../images/uf_hero3_press.webp" alt="The Unfreeze glove: the fingers press the yellow button and the glove vibrates">
+      <img decoding="async" loading="eager" class="print-poster" src="../images/uf_hero3_press.webp" alt="The Unfreeze glove: the fingers press the yellow button and the glove vibrates">
     </figure>
       <p class="kind-note">Photo, animated</p>
     </section>
@@ -4531,7 +4534,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
           <span>Solo graduation project | Philips × UMC Utrecht × TU Delft | Feb to Aug 2026</span>
         </p>
       </div>
-      <figure class="opener__media opener__media--cut opener__media--device"><img decoding="async" loading="lazy" src="../images/tb_laptop_comp2.webp" alt="The Reliance Toolbox homepage on a MacBook"></figure>
+      <figure class="opener__media opener__media--cut opener__media--device"><img decoding="async" loading="eager" src="../images/tb_laptop_comp2.webp" alt="The Reliance Toolbox homepage on a MacBook"></figure>
     </section>
 
     <!-- FACTS -->
@@ -4740,7 +4743,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
         </p>
       </div>
       <figure class="opener__media opener__media--cut opener__media--flush">
-      <img decoding="async" loading="lazy" src="../images/uni_cover_cut4.webp" alt="A hand holding a phone with the Unifood home screen: student discount, perks and today's lunch">
+      <img decoding="async" loading="eager" src="../images/uni_cover_cut4.webp" alt="A hand holding a phone with the Unifood home screen: student discount, perks and today's lunch">
     </figure>
     </section>
 
@@ -4912,7 +4915,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
           <span>Life In Tiny | Only product designer, with architects Matteo Bazzicalupo &amp; Marco Olivieri | since 2023</span>
         </p>
       </div>
-      <figure class="opener__media opener__media--photo lit-cover"><img decoding="async" loading="lazy" src="../images/lit_cover.webp" alt="LT_02 on its wooden deck among olive trees, glass doors open onto the living room"></figure>
+      <figure class="opener__media opener__media--photo lit-cover"><img decoding="async" loading="eager" src="../images/lit_cover.webp" alt="LT_02 on its wooden deck among olive trees, glass doors open onto the living room"></figure>
       <p class="kind-note">Photo</p>
     </section>
 
