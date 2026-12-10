@@ -4103,7 +4103,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media print{.uf-hero .uf-anim{display:none !important}}</style><style id="safarifix">html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero video{display:none !important}
 html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{display:block !important;position:absolute;top:3%;left:50%;transform:translateX(-50%);height:94% !important;width:auto !important;max-width:none !important;filter:none !important}
 @media print{html.is-safari .uf-hero .uf-anim{display:none !important}}</style>
-<script>(function(){var ua=navigator.userAgent;if(/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(ua))document.documentElement.classList.add('is-safari');})();</script></head>
+<script>(function(){var ua=navigator.userAgent;if(/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(ua))document.documentElement.classList.add('is-safari');})();</script><style id="ufcss">html .page[data-route="unfreeze"] .opener__media.uf-hero video.uf-src{display:block !important;position:fixed !important;right:0 !important;bottom:0 !important;left:auto !important;top:auto !important;width:2px !important;height:2px !important;max-width:none !important;transform:none !important;opacity:0.01 !important}</style>
+</head>
 <body class="c-yellow">
 <aside class="side-profile" id="sideProfile" aria-label="Profile">
   <div class="sp__pic"><img decoding="async" loading="lazy" src="../images/selfie_pink_s.webp" alt="Chiara Starcich"></div>
@@ -5475,5 +5476,53 @@ html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{disp
   if(location.hash.indexOf('about')>-1) pre(); else addEventListener('load',function(){ setTimeout(pre,1200); });
   addEventListener('hashchange',function(){ if(location.hash.indexOf('about')>-1) pre(); }); })();
 </script>
-<script>/* add96 */(function(){ if(!window.matchMedia('(max-width: 900px)').matches) return; function eager(){ document.querySelectorAll('.page:not([hidden]) img[loading="lazy"]').forEach(function(i){ i.loading='eager'; }); } eager(); addEventListener('hashchange',function(){ setTimeout(eager,50); }); addEventListener('load',eager); })();</script></body>
+<script>/* add96 */(function(){ if(!window.matchMedia('(max-width: 900px)').matches) return; function eager(){ document.querySelectorAll('.page:not([hidden]) img[loading="lazy"]').forEach(function(i){ i.loading='eager'; }); } eager(); addEventListener('hashchange',function(){ setTimeout(eager,50); }); addEventListener('load',eager); })();</script><script id="ufcanvas">
+(function(){
+  var img=document.querySelector('.page[data-route="unfreeze"] .uf-hero .uf-anim'); if(!img) return;
+  var fig=img.parentNode, cv=null, gl=null, v=null, drawn=false, inView=false;
+  function sh(t,src){ var s=gl.createShader(t); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  function setup(){
+    if(cv) return true;
+    if(getComputedStyle(img).display==='none') return false;
+    var c=document.createElement('canvas'); c.width=600; c.height=916;
+    try{ gl=c.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false,preserveDrawingBuffer:false}); }catch(e){ gl=null; }
+    if(!gl) return false;
+    var p=gl.createProgram();
+    gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*0.5+0.5,0.5-p.y*0.5);gl_Position=vec4(p,0.0,1.0);}'));
+    gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D t;varying vec2 u;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*0.5)).rgb;float a=texture2D(t,vec2(u.x,0.5+u.y*0.5)).r;a=clamp((a-0.02)/0.96,0.0,1.0);gl_FragColor=vec4(min(c,vec3(a)),a);}'));
+    gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) { gl=null; return false; }
+    gl.useProgram(p);
+    var b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var l=gl.getAttribLocation(p,'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+    var tx=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tx);
+    [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(k){ gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE); });
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.clearColor(0,0,0,0);
+    c.className=img.className+' uf-cv'; c.setAttribute('aria-hidden','true'); c.style.visibility='hidden';
+    img.parentNode.insertBefore(c,img.nextSibling); cv=c;
+    v=document.createElement('video'); v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true; v.preload='auto';
+    v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.setAttribute('aria-hidden','true');
+    v.className='uf-src'; v.style.cssText='position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1;';
+    v.src=img.getAttribute('src').replace(/uf_hero3_anim[^\/]*\.webp$/,'uf_hero3_stack.mp4');
+    fig.appendChild(v);
+    var loop=function(){
+      if(v.readyState>=2){
+        try{ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+          if(!drawn && v.currentTime>0){ drawn=true; cv.style.visibility=''; img.style.visibility='hidden'; } }catch(e){}
+      }
+      if(v.requestVideoFrameCallback) v.requestVideoFrameCallback(loop); else requestAnimationFrame(loop);
+    };
+    if(v.requestVideoFrameCallback) v.requestVideoFrameCallback(loop); else requestAnimationFrame(loop);
+    return true;
+  }
+  function play(){ if(!setup()) return; if(inView && fig.offsetParent){ var r=v.play(); if(r&&r.catch) r.catch(function(){}); } else v.pause(); }
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ inView=es[0].isIntersecting; play(); },{threshold:0.05}).observe(fig); } else { inView=true; }
+  addEventListener('hashchange',function(){ setTimeout(play,80); });
+  addEventListener('touchend',play,{passive:true});
+  addEventListener('resize',function(){ setTimeout(play,200); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) play(); });
+  play();
+})();
+</script>
+</body>
 </html>
