@@ -4103,7 +4103,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media print{.uf-hero .uf-anim{display:none !important}}</style><style id="safarifix">html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero video{display:none !important}
 html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{display:block !important;position:absolute;top:3%;left:50%;transform:translateX(-50%);height:94% !important;width:auto !important;max-width:none !important;filter:none !important}
 @media print{html.is-safari .uf-hero .uf-anim{display:none !important}}</style>
-<script>(function(){var ua=navigator.userAgent;if(/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(ua))document.documentElement.classList.add('is-safari');})();</script><style id="blivcss">:root{--bliv:#6fb8b0;--bliv-soft:#dff0ed}.c-bliv{--c:var(--bliv);--c-soft:var(--bliv-soft)}[data-route="bliv"] .opener__media img{object-fit:contain !important}</style>
+<script>(function(){var ua=navigator.userAgent;var ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);if(ios||(/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(ua)))document.documentElement.classList.add('is-safari');})();</script><style id="blivcss">:root{--bliv:#6fb8b0;--bliv-soft:#dff0ed}.c-bliv{--c:var(--bliv);--c-soft:var(--bliv-soft)}[data-route="bliv"] .opener__media img{object-fit:contain !important}</style>
 <style id="xpwork">.xp__block--work .xp__sub{color:var(--ink,#000);font-weight:400;font-size:1.05rem}.xp__block--work .xp__sub b{font-weight:700}@media (max-width:600px){.about2__role .r-sep{display:none}.about2__role .r-loc{display:block}}</style>
 <style id="mobtext">@media (max-width:600px){html{font-size:14px}}</style>
 </head>
@@ -5235,7 +5235,7 @@ html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{disp
     var h1 = document.querySelector('.page:not([hidden]) h1');
     document.title = titles[route] || ((h1 ? h1.textContent : '') + ' | Chiara Starcich');
     var target = anchor ? document.getElementById(anchor) : null;
-    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+    if (target) target.scrollIntoView(); else { var de=document.documentElement, t0=Date.now(); window.__navT=t0; de.style.overflow='hidden'; window.scrollTo(0, 0); requestAnimationFrame(function(){ window.scrollTo(0, 0); de.style.overflow=''; window.scrollTo(0, 0); }); [80,250,500].forEach(function(ms){ setTimeout(function(){ if(window.__navT===t0 && !(window.__userT>t0) && window.scrollY>0) window.scrollTo(0, 0); }, ms); }); }
   }
   function route() {
     var h = location.hash.replace(/^#\/?/, '');
@@ -5247,6 +5247,7 @@ html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{disp
     }
     show(parts[0] || 'home', parts[1]);
   }
+  ['touchstart','wheel','keydown'].forEach(function(ev){ window.addEventListener(ev,function(){ window.__userT=Date.now(); },{passive:true}); });
   window.addEventListener('hashchange', route);
   route();
 })();
