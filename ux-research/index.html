@@ -4104,6 +4104,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{display:block !important;position:absolute;top:3%;left:50%;transform:translateX(-50%);height:94% !important;width:auto !important;max-width:none !important;filter:none !important}
 @media print{html.is-safari .uf-hero .uf-anim{display:none !important}}</style>
 <script>(function(){var ua=navigator.userAgent;if(/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(ua))document.documentElement.classList.add('is-safari');})();</script><style id="ufcss">html .page[data-route="unfreeze"] .opener__media.uf-hero video.uf-src{display:block !important;position:fixed !important;right:0 !important;bottom:0 !important;left:auto !important;top:auto !important;width:2px !important;height:2px !important;max-width:none !important;transform:none !important;opacity:0.01 !important}</style>
+<style id="mobtext">@media (max-width:600px){html{font-size:14px}}</style>
+<style id="mobfix2">@media (max-width:900px){html .page[data-route="home"] .cover__line .hand .lt,html .page[data-route="home"] .cover__line .hand .lt.bend{display:inline !important;transform:none !important;animation:none !important;opacity:1 !important}}</style>
 </head>
 <body class="c-yellow">
 <aside class="side-profile" id="sideProfile" aria-label="Profile">
@@ -5474,6 +5476,7 @@ html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{disp
   function fit(){
     var mob=window.matchMedia('(max-width: 900px)').matches;
     var art=svg.parentNode, cov=art.parentNode, hl=cov.querySelector('.cover__line');
+    if(!cov.offsetParent || cov.getBoundingClientRect().height===0) return;
     if(mob&&hl){ var tx=cov.querySelector('.cover__text')||hl; var t=Math.round(tx.getBoundingClientRect().bottom-cov.getBoundingClientRect().top+24); art.style.setProperty('--art-top',t+'px'); } else { art.style.removeProperty('--art-top'); }
     var box=svg.getBoundingClientRect();
     if(mob && box.width>0 && box.height>0){
@@ -5483,7 +5486,7 @@ html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{disp
       svg.setAttribute('viewBox','540 0 '+W+' '+Math.round(H)); svg.setAttribute('preserveAspectRatio','xMidYMid slice');
     } else if(mode!=='d'){ mode='d'; paths.forEach(function(p){ p.setAttribute('d',p.dataset.d0); }); svg.setAttribute('viewBox',VB0); svg.setAttribute('preserveAspectRatio',PAR0); }
   }
-  addEventListener('resize',function(){ clearTimeout(fit.t); fit.t=setTimeout(fit,150); }); addEventListener('load',fit); fit(); setTimeout(fit,300);
+  addEventListener('resize',function(){ clearTimeout(fit.t); fit.t=setTimeout(fit,150); }); addEventListener('load',fit); fit(); setTimeout(fit,300); addEventListener('hashchange',function(){ setTimeout(fit,60); setTimeout(fit,400); });
   function sc(){ document.body.classList.toggle('is-scrolled', window.scrollY>8); } addEventListener('scroll',sc,{passive:true}); sc();
 })();
 </script>
