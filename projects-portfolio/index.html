@@ -4106,6 +4106,8 @@ html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{disp
 <script>(function(){var ua=navigator.userAgent;var ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);if(ios||(/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(ua)))document.documentElement.classList.add('is-safari');})();</script><style id="blivcss">:root{--bliv:#6fb8b0;--bliv-soft:#dff0ed}.c-bliv{--c:var(--bliv);--c-soft:var(--bliv-soft)}[data-route="bliv"] .opener__media img{object-fit:contain !important}</style>
 <style id="xpwork">.xp__block--work .xp__sub{color:var(--ink,#000);font-weight:400;font-size:1.05rem}.xp__block--work .xp__sub b{font-weight:700}@media (max-width:600px){.about2__role .r-sep{display:none}.about2__role .r-loc{display:block}}</style>
 <style id="mobtext">@media (max-width:600px){html{font-size:14px}}</style>
+<style id="mobfix2">@media (max-width:900px){html .page[data-route="home"] .cover__line .hand .lt,html .page[data-route="home"] .cover__line .hand .lt.bend{display:inline !important;transform:none !important;animation:none !important;opacity:1 !important}}
+video[data-sound]{cursor:pointer}</style>
 </head>
 <body class="c-yellow">
 <aside class="side-profile" id="sideProfile" aria-label="Profile">
@@ -4469,7 +4471,7 @@ html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{disp
           </div>
           <h3 class="title mt">The scenario, acted out with the prototype</h3>
           <div class="uf-scenario">
-            <figure class="uf-scenario__media" data-kind="Video"><video preload="none" src="../images/uf_scenario3.mp4" poster="../images/uf_scenario2_poster.webp" muted loop playsinline controls aria-label="Video: the scenario acted out at night with the prototype glove"></video><img decoding="async" loading="lazy" class="print-poster" src="../images/uf_scenario2_poster.webp" alt="The fingers press the button on the glove during the acted-out scenario"></figure>
+            <figure class="uf-scenario__media" data-kind="Video"><video preload="none" src="../images/uf_scenario3.mp4" poster="../images/uf_scenario2_poster.webp" muted loop playsinline data-sound="1" aria-label="Video: the scenario acted out at night with the prototype glove"></video><img decoding="async" loading="lazy" class="print-poster" src="../images/uf_scenario2_poster.webp" alt="The fingers press the button on the glove during the acted-out scenario"></figure>
             <div class="text">
               <span class="label">Watch it</span>
               <p>A runner freezes when a stranger gets close. The glove vibrates, she presses the button, the alarm sounds.</p>
@@ -5113,7 +5115,7 @@ html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{disp
             <p>LT_02 travels on a truck and is lifted into place by crane. Once it arrives, it takes about an hour to install.</p>
             <p class="caption">Video by Nicola Belotti and Luca Turelli for Life In Tiny. Tap for sound.</p>
           </div>
-          <figure class="lit-social__media" data-kind="Video"><video preload="none" src="../images/lit_social.mp4" poster="../images/lit_social_poster.webp" muted loop playsinline controls aria-label="Life In Tiny video: LT_02 transported by truck and lifted by crane"></video><img decoding="async" loading="lazy" class="print-poster" src="../images/lit_social_poster.webp" alt="LT_02 lifted by crane on delivery day"></figure>
+          <figure class="lit-social__media" data-kind="Video"><video preload="none" src="../images/lit_social.mp4" poster="../images/lit_social_poster.webp" muted loop playsinline data-sound="1" aria-label="Life In Tiny video: LT_02 transported by truck and lifted by crane"></video><img decoding="async" loading="lazy" class="print-poster" src="../images/lit_social_poster.webp" alt="LT_02 lifted by crane on delivery day"></figure>
         </div>
     </section>
 
@@ -5516,6 +5518,7 @@ html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{disp
   function fit(){
     var mob=window.matchMedia('(max-width: 900px)').matches;
     var art=svg.parentNode, cov=art.parentNode, hl=cov.querySelector('.cover__line');
+    if(!cov.offsetParent || cov.getBoundingClientRect().height===0) return;
     if(mob&&hl){ var tx=cov.querySelector('.cover__text')||hl; var t=Math.round(tx.getBoundingClientRect().bottom-cov.getBoundingClientRect().top+24); art.style.setProperty('--art-top',t+'px'); } else { art.style.removeProperty('--art-top'); }
     var box=svg.getBoundingClientRect();
     if(mob && box.width>0 && box.height>0){
@@ -5525,7 +5528,7 @@ html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{disp
       svg.setAttribute('viewBox','540 0 '+W+' '+Math.round(H)); svg.setAttribute('preserveAspectRatio','xMidYMid slice');
     } else if(mode!=='d'){ mode='d'; paths.forEach(function(p){ p.setAttribute('d',p.dataset.d0); }); svg.setAttribute('viewBox',VB0); svg.setAttribute('preserveAspectRatio',PAR0); }
   }
-  addEventListener('resize',function(){ clearTimeout(fit.t); fit.t=setTimeout(fit,150); }); addEventListener('load',fit); fit(); setTimeout(fit,300);
+  addEventListener('resize',function(){ clearTimeout(fit.t); fit.t=setTimeout(fit,150); }); addEventListener('load',fit); fit(); setTimeout(fit,300); addEventListener('hashchange',function(){ setTimeout(fit,60); setTimeout(fit,400); });
   function sc(){ document.body.classList.toggle('is-scrolled', window.scrollY>8); } addEventListener('scroll',sc,{passive:true}); sc();
 })();
 </script>
@@ -5534,5 +5537,18 @@ html.is-safari .page[data-route="unfreeze"] .opener__media.uf-hero .uf-anim{disp
   if(location.hash.indexOf('about')>-1) pre(); else addEventListener('load',function(){ setTimeout(pre,1200); });
   addEventListener('hashchange',function(){ if(location.hash.indexOf('about')>-1) pre(); }); })();
 </script>
-<script>/* add96 */(function(){ if(!window.matchMedia('(max-width: 900px)').matches) return; function eager(){ document.querySelectorAll('.page:not([hidden]) img[loading="lazy"]').forEach(function(i){ i.loading='eager'; }); } eager(); addEventListener('hashchange',function(){ setTimeout(eager,50); }); addEventListener('load',eager); })();</script></body>
+<script>/* add96 */(function(){ if(!window.matchMedia('(max-width: 900px)').matches) return; function eager(){ document.querySelectorAll('.page:not([hidden]) img[loading="lazy"]').forEach(function(i){ i.loading='eager'; }); } eager(); addEventListener('hashchange',function(){ setTimeout(eager,50); }); addEventListener('load',eager); })();</script><script id="vidplay">
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video'));
+  vids.forEach(function(v){ v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
+    if(v.dataset.sound){ v.addEventListener('click',function(e){ e.stopPropagation(); v.muted=!v.muted; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }); } });
+  function vis(v){ if(!v.offsetParent||getComputedStyle(v).display==='none') return false; var r=v.getBoundingClientRect(); return r.bottom>0&&r.top<innerHeight&&r.width>0; }
+  function kick(){ vids.forEach(function(v){ if(v.paused&&vis(v)){ if(v.preload==='none') v.preload='auto'; var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }); }
+  var t=0; function soon(){ clearTimeout(t); t=setTimeout(kick,150); }
+  addEventListener('scroll',soon,{passive:true}); addEventListener('touchend',kick,{passive:true}); addEventListener('click',kick,true);
+  addEventListener('hashchange',function(){ setTimeout(kick,400); }); addEventListener('load',function(){ setTimeout(kick,300); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) setTimeout(kick,200); });
+})();
+</script>
+</body>
 </html>
